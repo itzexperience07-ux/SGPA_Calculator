@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1st Sem SGPA Calculator</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 500px; width: 100%; }
+        h2 { color: #2c3e50; text-align: center; margin-bottom: 20px; }
+        .subject-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        .subject-info { flex: 1; }
+        .subject-name { font-weight: 600; font-size: 14px; color: #34495e; }
+        .subject-credits { font-size: 12px; color: #7f8c8d; }
+        input { width: 60px; padding: 8px; border: 1px solid #ddd; border-radius: 4px; text-align: center; }
+        button { width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 20px; transition: background 0.3s; }
+        button:hover { background: #2980b9; }
+        #result { margin-top: 20px; text-align: center; font-size: 22px; font-weight: bold; color: #27ae60; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>SGPA Calculator</h2>
+    <div id="calculator-form">
+        </div>
+    <button onclick="calculateSGPA()">Calculate SGPA</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    const subjects = [
+        { name: "Mathematics", credits: 3 },
+        { name: "Computational Programming", credits: 2 },
+        { name: "Engineering Physics", credits: 2 },
+        { name: "Communication Skills", credits: 2 },
+        { name: "Basic Electrical & Electronics Eng.", credits: 2 },
+        { name: "C Programming Lab", credits: 1 },
+        { name: "Computer Aided Eng. Graphics", credits: 1 },
+        { name: "Engineering Physics Lab", credits: 1 },
+        { name: "Language Lab", credits: 1 },
+        { name: "Basic Electrical & Electronics Lab", credits: 1 },
+        { name: "Foundation Course: Sports I", credits: 1 }
+    ];
+
+    const formContainer = document.getElementById('calculator-form');
+
+    // Create the input fields
+    subjects.forEach((sub, index) => {
+        const row = document.createElement('div');
+        row.className = 'subject-row';
+        row.innerHTML = `
+            <div class="subject-info">
+                <div class="subject-name">${sub.name}</div>
+                <div class="subject-credits">Credits: ${sub.credits}</div>
+            </div>
+            <input type="number" id="marks-${index}" placeholder="Marks" min="0" max="100">
+        `;
+        formContainer.appendChild(row);
+    });
+
+    function getGradePoint(marks) {
+        if (marks >= 90) return 10;
+        if (marks >= 80) return 9;
+        if (marks >= 70) return 8;
+        if (marks >= 60) return 7;
+        if (marks >= 50) return 6;
+        if (marks >= 40) return 5;
+        return 0;
+    }
+
+    function calculateSGPA() {
+        let totalWeightedPoints = 0;
+        let totalCredits = 0;
+
+        subjects.forEach((sub, index) => {
+            const marks = parseFloat(document.getElementById(`marks-${index}`).value) || 0;
+            const gp = getGradePoint(marks);
+            totalWeightedPoints += gp * sub.credits;
+            totalCredits += sub.credits;
+        });
+
+        const sgpa = totalWeightedPoints / totalCredits;
+        document.getElementById('result').innerText = `Your SGPA: ${sgpa.toFixed(2)}`;
+    }
+</script>
+
+</body>
+</html>
